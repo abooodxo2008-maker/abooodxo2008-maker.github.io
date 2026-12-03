@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fd">
+  <title>مراقب التنزيل المحلي — النسخة العادية</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-area">
+      <a class="brand" href="index.html" id="brand" aria-label="مراقب التنزيل المحلي">
+        <span class="brand-mark" aria-hidden="true"><img src="assets/local-download-monitor.png" alt=""></span>
+        <span id="brand-name">مراقب التنزيل المحلي</span>
+      </a>
+      <button class="language-button" id="language-button" type="button" aria-label="Switch to English">English</button>
+    </div>
+
+    <div class="download-actions header-actions">
+      <a class="action-button download-button" id="download-button" href="download.html">Download</a>
+      <a class="action-button pro-button" id="pro-button" href="pro.html">
+        <span id="pro-button-label">Pro</span>
+      </a>
+      <a class="action-button pro-button" id="guide-button" href="guide.html">شرح التطبيق</a>
+    </div>
+
+    <div class="availability"><i aria-hidden="true"></i><span id="availability">النسخة العادية متاحة الآن</span></div>
+  </header>
+
+  <main class="hero">
+    <section class="hero-copy" aria-labelledby="page-title">
+      <p class="eyebrow"><span aria-hidden="true">✦</span><span id="eyebrow">الإصدار الجديد وصل</span></p>
+      <h1 id="page-title"><span id="headline-first">النسخة العادية</span><br><span class="accent" id="headline-second">جاهزة للتحميل</span></h1>
+      <p class="description" id="description">النسخة العادية متاحة الآن. إصدار Pro قادم قريباً.</p>
+
+      <div class="download-card">
+        <div class="package-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M7 3.75h7l4 4v12.5H7a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M14 4v4h4M8 13h8M8 16h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="package-copy">
+          <strong id="package-title">مراقب التنزيل المحلي</strong>
+          <span id="package-description">النسخة العادية · ملف ZIP للويندوز</span>
+        </div>
+        <span class="version-tag">v1.0</span>
+      </div>
+
+      <p class="release-note" id="release-note">النسخة العادية جاهزة الآن — ونسخة Pro قريباً بإذن الله.</p>
+    </section>
+
+    <div class="artwork" aria-hidden="true">
+      <div class="orbit orbit-one"></div>
+      <div class="orbit orbit-two"></div>
+      <div class="art-glow"></div>
+      <div class="app-card">
+        <div class="card-top"><span id="card-label">مراقب التنزيل المحلي</span><span>•••</span></div>
+        <div class="app-tile">
+          <img class="tile-mark" src="assets/local-download-monitor.png" alt="">
+          <span class="tile-wave wave-one"></span>
+          <span class="tile-wave wave-two"></span>
+          <span class="tile-wave wave-three"></span>
+          <span class="tile-arrow">↓</span>
+        </div>
+        <div class="card-footer"><span id="card-version">النسخة العادية</span><span><i></i><span id="card-state">جاهزة</span></span></div>
+      </div>
+      <span class="float-label" id="float-label">READY TO DOWNLOAD</span>
+      <span class="float-star star-one">✳</span>
+      <span class="float-star star-two">✦</span>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span><i class="footer-lock" aria-hidden="true"></i><span id="footer-note">تحميل محلي مباشر · لا يحتاج تسجيل</span></span>
+    <span id="footer-brand">مراقب التنزيل المحلي <b>©</b> ٢٠٢٦</span>
+  </footer>
+</body>
+</html>
