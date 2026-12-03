@@ -1,0 +1,1036 @@
+const languageButton = document.querySelector('#language-button');
+
+const translations = {
+  ar: {
+    pageTitle: 'مراقب التنزيل المحلي — النسخة العادية',
+    brand: 'مراقب التنزيل المحلي',
+    switchLabel: 'Switch to English',
+    switchButton: 'English',
+    guideButton: 'شرح التطبيق',
+    availability: 'النسخة العادية متاحة الآن',
+    eyebrow: 'الإصدار الجديد وصل',
+    headlineFirst: 'النسخة العادية',
+    headlineSecond: 'جاهزة للتحميل',
+    description: 'النسخة العادية متاحة الآن. إصدار Pro قادم قريباً.',
+    packageTitle: 'مراقب التنزيل المحلي',
+    packageDescription: 'النسخة العادية · ملف ZIP للويندوز',
+    downloadButton: 'Download',
+    releaseNote: 'النسخة العادية جاهزة الآن — ونسخة Pro قريباً بإذن الله.',
+    cardLabel: 'مراقب التنزيل المحلي',
+    cardVersion: 'النسخة العادية',
+    cardState: 'جاهزة',
+    floatLabel: 'READY TO DOWNLOAD',
+    footerNote: 'تحميل محلي مباشر · لا يحتاج تسجيل',
+    footerBrand: 'مراقب التنزيل المحلي'
+  },
+  en: {
+    pageTitle: 'Local Download Monitor — Standard Edition',
+    brand: 'Local Download Monitor',
+    switchLabel: 'التبديل إلى العربية',
+    switchButton: 'العربية',
+    guideButton: 'App guide',
+    availability: 'Standard version available now',
+    eyebrow: 'The new release is here',
+    headlineFirst: 'Standard edition',
+    headlineSecond: 'Ready to download',
+    description: 'The standard version is available now. Pro edition coming soon.',
+    packageTitle: 'Local Download Monitor',
+    packageDescription: 'Standard edition · Windows ZIP package',
+    downloadButton: 'Download',
+    releaseNote: 'The standard edition is ready now — Pro is coming soon.',
+    cardLabel: 'Local Download Monitor',
+    cardVersion: 'Standard edition',
+    cardState: 'Ready',
+    floatLabel: 'READY TO DOWNLOAD',
+    footerNote: 'Direct local download · No sign-up required',
+    footerBrand: 'Local Download Monitor'
+  }
+};
+
+function setLanguage(language) {
+  const copy = translations[language];
+  const isEnglish = language === 'en';
+
+  document.documentElement.lang = language;
+  document.documentElement.dir = isEnglish ? 'ltr' : 'rtl';
+  document.title = copy.pageTitle;
+  document.querySelector('#brand').setAttribute('aria-label', copy.brand);
+  document.querySelector('#brand').href = `index.html?lang=${language}`;
+  document.querySelector('#brand-name').textContent = copy.brand;
+  document.querySelector('#language-button').textContent = copy.switchButton;
+  document.querySelector('#language-button').setAttribute('aria-label', copy.switchLabel);
+  document.querySelector('#download-button').href = `download.html?lang=${language}`;
+  document.querySelector('#pro-button').href = `pro.html?lang=${language}`;
+  document.querySelector('#guide-button').textContent = copy.guideButton;
+  document.querySelector('#guide-button').href = `guide.html?lang=${language}`;
+  document.querySelector('#availability').textContent = copy.availability;
+  document.querySelector('#eyebrow').textContent = copy.eyebrow;
+  document.querySelector('#headline-first').textContent = copy.headlineFirst;
+  document.querySelector('#headline-second').textContent = copy.headlineSecond;
+  document.querySelector('#description').textContent = copy.description;
+  document.querySelector('#package-title').textContent = copy.packageTitle;
+  document.querySelector('#package-description').textContent = copy.packageDescription;
+  document.querySelector('#download-button').textContent = copy.downloadButton;
+  document.querySelector('#release-note').textContent = copy.releaseNote;
+  document.querySelector('#card-label').textContent = copy.cardLabel;
+  document.querySelector('#card-version').textContent = copy.cardVersion;
+  document.querySelector('#card-state').textContent = copy.cardState;
+  document.querySelector('#float-label').textContent = copy.floatLabel;
+  document.querySelector('#footer-note').textContent = copy.footerNote;
+  document.querySelector('#footer-brand').firstChild.textContent = `${copy.footerBrand} `;
+}
+
+languageButton.addEventListener('click', () => {
+  setLanguage(document.documentElement.lang === 'ar' ? 'en' : 'ar');
+});
+
+if (new URLSearchParams(window.location.search).get('lang') === 'en') {
+  setLanguage('en');
+}
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fd">
+  <title>مراقب التنزيل المحلي — النسخة العادية</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-area">
+      <a class="brand" href="index.html" id="brand" aria-label="مراقب التنزيل المحلي">
+        <span class="brand-mark" aria-hidden="true"><img src="assets/local-download-monitor.png" alt=""></span>
+        <span id="brand-name">مراقب التنزيل المحلي</span>
+      </a>
+      <button class="language-button" id="language-button" type="button" aria-label="Switch to English">English</button>
+    </div>
+
+    <div class="download-actions header-actions">
+      <a class="action-button download-button" id="download-button" href="download.html">Download</a>
+      <a class="action-button pro-button" id="pro-button" href="pro.html">
+        <span id="pro-button-label">Pro</span>
+      </a>
+      <a class="action-button pro-button" id="guide-button" href="guide.html">شرح التطبيق</a>
+    </div>
+
+    <div class="availability"><i aria-hidden="true"></i><span id="availability">النسخة العادية متاحة الآن</span></div>
+  </header>
+
+  <main class="hero">
+    <section class="hero-copy" aria-labelledby="page-title">
+      <p class="eyebrow"><span aria-hidden="true">✦</span><span id="eyebrow">الإصدار الجديد وصل</span></p>
+      <h1 id="page-title"><span id="headline-first">النسخة العادية</span><br><span class="accent" id="headline-second">جاهزة للتحميل</span></h1>
+      <p class="description" id="description">النسخة العادية متاحة الآن. إصدار Pro قادم قريباً.</p>
+
+      <div class="download-card">
+        <div class="package-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M7 3.75h7l4 4v12.5H7a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M14 4v4h4M8 13h8M8 16h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="package-copy">
+          <strong id="package-title">مراقب التنزيل المحلي</strong>
+          <span id="package-description">النسخة العادية · ملف ZIP للويندوز</span>
+        </div>
+        <span class="version-tag">v1.0</span>
+      </div>
+
+      <p class="release-note" id="release-note">النسخة العادية جاهزة الآن — ونسخة Pro قريباً بإذن الله.</p>
+    </section>
+
+    <div class="artwork" aria-hidden="true">
+      <div class="orbit orbit-one"></div>
+      <div class="orbit orbit-two"></div>
+      <div class="art-glow"></div>
+      <div class="app-card">
+        <div class="card-top"><span id="card-label">مراقب التنزيل المحلي</span><span>•••</span></div>
+        <div class="app-tile">
+          <img class="tile-mark" src="assets/local-download-monitor.png" alt="">
+          <span class="tile-wave wave-one"></span>
+          <span class="tile-wave wave-two"></span>
+          <span class="tile-wave wave-three"></span>
+          <span class="tile-arrow">↓</span>
+        </div>
+        <div class="card-footer"><span id="card-version">النسخة العادية</span><span><i></i><span id="card-state">جاهزة</span></span></div>
+      </div>
+      <span class="float-label" id="float-label">READY TO DOWNLOAD</span>
+      <span class="float-star star-one">✳</span>
+      <span class="float-star star-two">✦</span>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span><i class="footer-lock" aria-hidden="true"></i><span id="footer-note">تحميل محلي مباشر · لا يحتاج تسجيل</span></span>
+    <span id="footer-brand">مراقب التنزيل المحلي <b>©</b> ٢٠٢٦</span>
+  </footer>
+</body>
+</html>
+
+@font-face {
+  font-family: "Arabic UI Display";
+  src: url("assets/ArabicUIDisplayHeavy.otf") format("opentype");
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SF Pro Text";
+  src: url("assets/sf-pro-text-11.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  font-family: Tahoma, Arial, sans-serif;
+  background: #f5f8fd;
+  color: #16263d;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  display: flex;
+  min-width: 320px;
+  min-height: 100vh;
+  flex-direction: column;
+  margin: 0;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 76% 48%, rgba(71, 139, 232, .12), transparent 34rem),
+    radial-gradient(ellipse at 10% 4%, rgba(51, 120, 214, .07), transparent 32rem),
+    #f5f8fd;
+}
+
+button, a { font: inherit; }
+
+.topbar, .hero, .footer { position: relative; z-index: 1; }
+
+.topbar {
+  display: grid;
+  width: min(100% - 72px, 1180px);
+  grid-template-columns: 1fr auto 1fr;
+  min-height: 78px;
+  align-items: center;
+  margin: 0 auto;
+  border-bottom: 1px solid rgba(35, 75, 128, .12);
+}
+
+.brand-area {
+  display: flex;
+  justify-self: start;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #172941;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.brand-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] .brand {
+  font-family: "Arabic UI Display", Tahoma, Arial, sans-serif;
+  font-weight: 800;
+}
+
+html[lang="ar"] .page-nav a,
+html[lang="ar"] .header-actions .action-button { font-family: "Arabic UI Display", Tahoma, Arial, sans-serif; font-weight: 800; }
+
+html[lang="en"] body { font-family: "SF Pro Text", "Segoe UI", Arial, sans-serif; }
+
+.language-button {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid #c5d5ec;
+  border-radius: 10px;
+  background: #fff;
+  color: #246bd0;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+
+.language-button:hover { border-color: #2874d8; background: #edf4ff; }
+.language-button:focus-visible { outline: 2px solid #246bd0; outline-offset: 3px; }
+
+.availability {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #687a91;
+  font-size: 11px;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+
+.availability i, .card-footer i, .soon-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: #2876df;
+  box-shadow: 0 0 10px rgba(40, 118, 223, .4);
+}
+
+.hero {
+  display: grid;
+  width: min(100% - 72px, 1180px);
+  flex: 1;
+  grid-template-columns: 1.04fr .96fr;
+  align-items: center;
+  gap: 6%;
+  margin: 0 auto;
+  padding: 32px 0 42px;
+}
+
+.hero-copy { max-width: 540px; }
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 16px;
+  color: #2874d8;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.eyebrow > span:first-child { font-size: 19px; }
+
+h1 {
+  margin: 0;
+  color: #172941;
+  font-size: clamp(47px, 6vw, 76px);
+  font-weight: 800;
+  letter-spacing: -3px;
+  line-height: 1.08;
+}
+
+h1 .accent {
+  color: #2874d8;
+  text-shadow: 0 0 32px rgba(40, 116, 216, .12);
+}
+
+.description {
+  max-width: 430px;
+  margin: 18px 0 22px;
+  color: #5e7088;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.download-card {
+  display: flex;
+  max-width: 440px;
+  min-height: 68px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 13px;
+  border: 1px solid rgba(35, 75, 128, .13);
+  border-radius: 14px;
+  background: rgba(255,255,255,.82);
+}
+
+.package-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  place-items: center;
+  border-radius: 11px;
+  background: #eaf2ff;
+  color: #2874d8;
+}
+
+.package-icon svg { width: 24px; height: 24px; }
+.package-copy { display: grid; flex: 1; gap: 5px; }
+.package-copy strong { font-size: 13px; font-weight: 700; }
+.package-copy span { color: #728198; font-size: 11px; }
+.version-tag { color: #687b94; font-size: 10px; }
+
+.download-actions { display: flex; gap: 10px; margin-top: 16px; }
+.header-actions { justify-self: center; margin-top: 0; gap: clamp(14px, 1.7vw, 24px); }
+.header-actions .action-button {
+  min-height: 0;
+  padding: 6px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #23466f;
+  font-size: 13px;
+  font-weight: 400;
+}
+.header-actions .action-button:hover { transform: none; border-color: transparent; background: transparent; color: #2874d8; }
+.page-nav { display: flex; align-items: center; justify-self: center; gap: clamp(14px, 1.7vw, 24px); white-space: nowrap; }
+.page-nav a { color: #23466f; font-size: 13px; text-decoration: none; }
+.page-nav a:hover, .page-nav a[aria-current="page"] { color: #2874d8; }
+.page-nav a:focus-visible { border-radius: 4px; outline: 2px solid #2874d8; outline-offset: 4px; }
+
+.action-button {
+  display: inline-flex;
+  justify-self: start;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .18s, border-color .18s, transform .18s;
+}
+
+.download-button {
+  background: linear-gradient(145deg, #5ca0ff, #236bd2);
+  box-shadow: 0 7px 18px rgba(45, 114, 220, .2);
+  color: #fff;
+}
+
+.download-button:hover { transform: translateY(-1px); }
+.download-button:focus-visible, .pro-button:focus-visible { outline: 2px solid #246bd0; outline-offset: 3px; }
+
+.pro-button {
+  border-color: #c5d5ec;
+  background: #fff;
+  color: #246bd0;
+  cursor: pointer;
+}
+
+.pro-button:hover { border-color: #2874d8; background: #edf4ff; }
+.release-note {
+  margin: 12px 3px 0;
+  color: #708198;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.subpage {
+  display: grid;
+  width: min(100% - 72px, 1180px);
+  flex: 1;
+  place-items: center;
+  margin: 0 auto;
+  padding: 48px 0;
+}
+
+.subpage-card {
+  width: min(100%, 720px);
+  padding: clamp(32px, 6vw, 64px);
+  border: 1px solid rgba(35, 75, 128, .13);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, .9);
+  box-shadow: 0 24px 70px rgba(29, 66, 117, .1);
+  text-align: center;
+}
+
+.subpage-card h1 { margin: 0; font-size: clamp(34px, 5vw, 56px); letter-spacing: -1px; }
+.subpage-card p { margin: 16px auto 24px; color: #5e7088; font-size: 16px; line-height: 1.9; }
+.subpage-card .eyebrow { justify-content: center; margin: 0 0 12px; color: #2874d8; font-size: 13px; }
+.subpage-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.subpage-card .back-link { display: inline-block; margin-top: 24px; color: #2874d8; font-size: 13px; text-decoration: none; }
+.subpage-card .back-link:hover { text-decoration: underline; }
+
+.guide-page {
+  width: min(100% - 72px, 1180px);
+  flex: 1;
+  margin: 0 auto;
+  padding: 38px 0 52px;
+}
+
+.guide-intro { max-width: 760px; margin: 0 auto 28px; text-align: center; }
+.guide-intro .eyebrow { justify-content: center; margin: 0 0 10px; }
+.guide-intro h1 { margin: 0; font-size: clamp(34px, 5vw, 56px); letter-spacing: -1px; }
+.guide-intro > p:not(.eyebrow) { margin: 12px auto 0; color: #5e7088; font-size: 15px; line-height: 1.8; }
+
+.animation-demo { max-width: 900px; margin: 0 auto 30px; padding: 22px; border: 1px solid rgba(35, 75, 128, .13); border-radius: 20px; background: rgba(255, 255, 255, .9); box-shadow: 0 18px 50px rgba(29, 66, 117, .08); }
+.animation-demo-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.animation-demo-heading h2 { margin: 0; color: #172941; font-size: 18px; }
+.animation-demo-heading p { margin: 0; color: #718198; font-size: 12px; }
+.demo-captions { position: relative; min-height: 42px; margin: 16px 0 10px; color: #2874d8; font-size: 14px; font-weight: 700; text-align: center; }
+.demo-caption { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; opacity: 0; }
+.demo-caption-one { animation: demo-step-one 20s infinite; }
+.demo-caption-two { animation: demo-step-two 20s infinite; }
+.demo-caption-three { animation: demo-step-three 20s infinite; }
+.demo-caption-four { animation: demo-step-four 20s infinite; }
+.caption-en { display: none; }
+.demo-window .demo-ui-en { display: none; }
+html[lang="en"] .caption-ar { display: none; }
+html[lang="en"] .caption-en { display: inline; }
+html[lang="en"] .demo-window .demo-ui-ar { display: none; }
+html[lang="en"] .demo-window .demo-ui-en { display: inline; }
+
+.demo-window { overflow: hidden; border: 1px solid #b9c3d0; border-radius: 10px; background: #fff; color: #314155; direction: ltr; }
+.demo-window-bar { display: flex; justify-content: space-between; padding: 8px 13px; border-bottom: 1px solid #d6dce5; background: #f0f3f8; font-size: 11px; }
+.demo-window-content { padding: clamp(16px, 3vw, 25px); }
+.demo-file-row { display: flex; justify-content: space-between; gap: 14px; color: #687a91; font-size: 13px; }
+.demo-file-row strong { color: #546b88; font-size: 15px; }
+.demo-progress { height: 12px; margin: 18px 0; overflow: hidden; border-radius: 8px; background: #e7edf6; animation: demo-highlight-two 20s infinite; }
+.demo-progress-fill { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #5ca0ff, #236bd2); animation: demo-progress-fill 20s ease-in-out infinite; }
+.demo-stats { display: flex; justify-content: space-between; gap: 16px; padding: 8px 3px; border-radius: 8px; color: #43566f; font-size: 12px; animation: demo-highlight-three 20s infinite; }
+.demo-stats > span { display: inline-flex; align-items: center; gap: 6px; }
+.demo-stats b { margin-inline-start: 5px; color: #2874d8; font-weight: 700; }
+.demo-controls { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; }
+.demo-controls > span { display: inline-flex; min-height: 36px; align-items: center; padding: 0 14px; border: 1px solid; border-radius: 7px; font-size: 12px; }
+.demo-choose { border-color: #4283ff !important; background: #e8f0ff; color: #2874d8; animation: demo-highlight-one 20s infinite; }
+.demo-stop { border-color: #e36a71 !important; background: #fff0f0; color: #b94b52; animation: demo-highlight-four 20s infinite; }
+
+.guide-content { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr); align-items: start; gap: 24px; }
+.guide-screenshot { overflow: hidden; margin: 0; border: 1px solid rgba(35, 75, 128, .15); border-radius: 18px; background: #fff; box-shadow: 0 20px 55px rgba(29, 66, 117, .1); }
+.guide-screenshot img { display: block; width: 100%; height: auto; }
+.guide-screenshot figcaption { padding: 12px 16px; color: #687a91; font-size: 12px; }
+
+.guide-steps { padding: 24px; border: 1px solid rgba(35, 75, 128, .13); border-radius: 18px; background: rgba(255, 255, 255, .9); }
+.guide-steps h2 { margin: 0; color: #172941; font-size: 21px; }
+.guide-steps ol { margin: 16px 0 0; padding-inline-start: 24px; }
+.guide-steps li { margin: 17px 0; padding-inline-start: 7px; color: #2874d8; }
+.guide-steps li:last-child { margin-bottom: 0; }
+.guide-steps li strong { color: #172941; font-size: 14px; }
+.guide-steps li p { margin: 6px 0 0; color: #5e7088; font-size: 13px; line-height: 1.75; }
+
+.artwork {
+  position: relative;
+  display: grid;
+  min-height: 390px;
+  place-items: center;
+  isolation: isolate;
+}
+
+.art-glow {
+  position: absolute;
+  z-index: -1;
+  width: min(72%, 330px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(57, 132, 235, .15);
+  filter: blur(72px);
+}
+
+.orbit {
+  position: absolute;
+  width: 410px;
+  height: 230px;
+  border: 1px solid rgba(52,119,205,.14);
+  border-radius: 50%;
+  transform: rotate(-31deg);
+}
+
+.orbit-two {
+  width: 340px;
+  height: 290px;
+  border-color: rgba(75,148,220,.13);
+  transform: rotate(42deg);
+}
+
+.app-card {
+  width: 258px;
+  padding: 16px;
+  transform: rotate(-5deg);
+  border: 1px solid rgba(37,86,147,.14);
+  border-radius: 20px;
+  background: linear-gradient(150deg, #fff, #edf4fd);
+  box-shadow: 0 32px 75px rgba(41,76,121,.17), 0 0 55px rgba(51,125,218,.08);
+  animation: card-float 5s ease-in-out infinite;
+}
+
+.card-top, .card-footer { display: flex; align-items: center; justify-content: space-between; }
+.card-top { color: #76869a; font-size: 9px; letter-spacing: .3px; }
+.app-tile {
+  position: relative;
+  display: flex;
+  width: 158px;
+  height: 190px;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+  margin: 24px auto 20px;
+  padding: 17px;
+  overflow: hidden;
+  border: 1px solid rgba(87,145,219,.48);
+  border-radius: 13px;
+  background: linear-gradient(155deg, #fff, #e4efff 68%, #cbdfff);
+  box-shadow: 0 16px 35px rgba(69,127,201,.17);
+}
+
+.tile-mark {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.tile-wave { display: block; height: 4px; border-radius: 4px; background: rgba(36,85,146,.24); }
+.wave-one { width: 92%; }
+.wave-two { width: 76%; }
+.wave-three { width: 84%; }
+.tile-arrow { position: absolute; right: 15px; bottom: 12px; color: rgba(36,85,146,.18); font-size: 30px; }
+
+.card-footer {
+  padding-top: 12px;
+  border-top: 1px solid rgba(35,75,128,.12);
+  color: #40536c;
+  font-size: 10px;
+}
+
+.card-footer > span:last-child { display: inline-flex; align-items: center; gap: 6px; color: #2874d8; }
+.card-footer i { width: 6px; height: 6px; flex-basis: 6px; }
+
+.float-label {
+  position: absolute;
+  right: 8%;
+  bottom: 17%;
+  color: #718198;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  transform: rotate(-7deg);
+}
+
+.float-star { position: absolute; color: #3982dc; text-shadow: 0 0 20px rgba(57,130,220,.35); }
+.star-one { top: 21%; right: 19%; font-size: 25px; }
+.star-two { bottom: 21%; left: 17%; color: #67a1dc; font-size: 20px; }
+
+.footer {
+  display: flex;
+  width: min(100% - 72px, 1180px);
+  min-height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 auto;
+  border-top: 1px solid rgba(35,75,128,.12);
+  color: #718198;
+  font-size: 10px;
+}
+
+.footer > span:first-child { display: flex; align-items: center; gap: 8px; }
+.footer b { color: #2874d8; font-weight: 400; }
+.footer-lock { position: relative; width: 10px; height: 8px; border: 1px solid #8595aa; border-radius: 2px; }
+.footer-lock::before { position: absolute; right: 1px; bottom: 5px; left: 1px; height: 5px; border: 1px solid #8595aa; border-bottom: 0; border-radius: 5px 5px 0 0; content: ""; }
+
+@keyframes card-float {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-10px) rotate(-3deg); }
+}
+
+@media (max-width: 1000px) {
+  .topbar { display: flex; min-height: 76px; flex-wrap: wrap; gap: 10px; padding: 12px 0; }
+  .brand-area { order: 1; }
+  .header-actions { order: 2; }
+  .page-nav { order: 2; }
+  .availability { position: static; order: 3; transform: none; }
+}
+
+@media (max-width: 760px) {
+  .topbar, .hero, .footer { width: min(100% - 40px, 540px); }
+  .subpage { width: min(100% - 40px, 540px); }
+  .guide-page { width: min(100% - 40px, 540px); }
+  .availability { display: none; }
+  .page-nav { width: 100%; justify-content: center; overflow-x: auto; scrollbar-width: none; }
+  .page-nav::-webkit-scrollbar { display: none; }
+  .hero { grid-template-columns: 1fr; gap: 8px; padding: 42px 0 28px; }
+  .hero-copy { width: 100%; max-width: 520px; margin: 0 auto; }
+  .header-actions { width: 100%; }
+  .artwork { min-height: 315px; }
+  .orbit { width: min(90vw, 390px); }
+  .app-card { width: 238px; }
+  .app-tile { width: 145px; height: 174px; }
+  .download-actions { flex-wrap: wrap; }
+  .animation-demo { padding: 16px; }
+  .animation-demo-heading { align-items: flex-start; flex-direction: column; }
+  .guide-content { grid-template-columns: 1fr; }
+  .guide-steps { order: 2; }
+}
+
+@media (max-width: 420px) {
+  .topbar, .hero, .footer { width: min(100% - 32px, 540px); }
+  .brand { font-size: 13px; }
+  .brand-area { gap: 7px; }
+  .brand-mark { width: 32px; height: 32px; flex-basis: 32px; }
+  .language-button { min-height: 31px; padding: 0 9px; font-size: 10px; }
+  h1 { font-size: clamp(43px, 13vw, 58px); letter-spacing: -2px; }
+  .description { font-size: 14px; }
+  .footer { font-size: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+  .demo-caption { position: static; opacity: 1; animation: none !important; }
+  .demo-caption:not(.demo-caption-one) { display: none; }
+  .demo-progress-fill { width: 60%; animation: none !important; }
+  .demo-progress, .demo-stats, .demo-choose, .demo-stop { animation: none !important; }
+}
+
+@keyframes demo-step-one { 0%, 23% { opacity: 1; } 25%, 100% { opacity: 0; } }
+@keyframes demo-step-two { 0%, 24% { opacity: 0; } 25%, 48% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes demo-step-three { 0%, 49% { opacity: 0; } 50%, 73% { opacity: 1; } 75%, 100% { opacity: 0; } }
+@keyframes demo-step-four { 0%, 74% { opacity: 0; } 75%, 98% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes demo-progress-fill { 0%, 24% { width: 0; } 70%, 92% { width: 100%; } 100% { width: 0; } }
+@keyframes demo-highlight-one { 0%, 23% { box-shadow: 0 0 0 3px rgba(40, 116, 216, .2); } 25%, 100% { box-shadow: none; } }
+@keyframes demo-highlight-two { 0%, 24% { box-shadow: none; } 25%, 48% { box-shadow: 0 0 0 3px rgba(40, 116, 216, .18); } 50%, 100% { box-shadow: none; } }
+@keyframes demo-highlight-three { 0%, 49% { box-shadow: none; } 50%, 73% { box-shadow: 0 0 0 3px rgba(40, 116, 216, .14); } 75%, 100% { box-shadow: none; } }
+@keyframes demo-highlight-four { 0%, 74% { box-shadow: none; } 75%, 98% { box-shadow: 0 0 0 3px rgba(185, 75, 82, .17); } 100% { box-shadow: none; } }
+
+const language = new URLSearchParams(window.location.search).get('lang') === 'en' ? 'en' : 'ar';
+const page = document.body.dataset.page;
+
+const translations = {
+  ar: {
+    brand: 'مراقب التنزيل المحلي',
+    navLabel: 'التنقل بين الصفحات',
+    home: 'الرئيسية',
+    downloadLink: 'Download',
+    proLink: 'Pro',
+    guideLink: 'شرح التطبيق',
+    download: {
+      title: 'تنزيل مراقب التنزيل المحلي',
+      eyebrow: 'اختر النسخة التي تريدها',
+      heading: 'اختر لغة التطبيق',
+      description: 'تتوفر نسختان من مراقب التنزيل المحلي للويندوز: العربية والإنجليزية.',
+      actionArabic: 'تنزيل النسخة العربية',
+      actionEnglish: 'تنزيل النسخة الإنجليزية',
+      footer: 'تحميل محلي مباشر · لا يحتاج تسجيل'
+    },
+    pro: {
+      title: 'مراقب التنزيل المحلي Pro',
+      eyebrow: 'إصدار Pro',
+      heading: 'قريباً',
+      description: 'نعمل على تجهيز نسخة Pro من مراقب التنزيل المحلي. ستتوفر تفاصيلها عند الإطلاق.',
+      footer: 'مراقب التنزيل المحلي'
+    },
+    guide: {
+      title: 'شرح استخدام مراقب التنزيل المحلي',
+      eyebrow: 'شرح خطوة بخطوة',
+      heading: 'طريقة استخدام التطبيق',
+      description: 'اتبع الخطوات التالية لمراقبة تقدم الملف ومعرفة السرعة والوقت المتبقي.',
+      animationHeading: 'شرح متحرك',
+      animationNote: 'محاكاة توضيحية للخطوات، وليست متابعة تنزيل حقيقية.',
+      imageAlt: 'واجهة مراقب التنزيل المحلي: اختيار الملفات وشريط التقدم والسرعة والوقت المتبقي',
+      imageCaption: 'واجهة مراقب التنزيل المحلي',
+      stepsHeading: 'الخطوات',
+      stepOneTitle: 'اختر الملف',
+      stepOneDescription: 'اضغط «تحديد الملفات» واختر الملف أو الملفات التي تريد متابعتها.',
+      stepTwoTitle: 'تابع التقدم',
+      stepTwoDescription: 'يعرض شريط التقدم حالة الملف أثناء المتابعة.',
+      stepThreeTitle: 'راجع السرعة والوقت',
+      stepThreeDescription: 'راقب «السرعة» لمعرفة السرعة و«الوقت المتبقي» لتقدير الزمن المتبقي.',
+      stepFourTitle: 'أوقف المتابعة عند الحاجة',
+      stepFourDescription: 'اضغط «إيقاف المراقبة» لإيقاف المتابعة داخل التطبيق.',
+      footer: 'دليل استخدام التطبيق'
+    }
+  },
+  en: {
+    brand: 'Local Download Monitor',
+    navLabel: 'Page navigation',
+    home: 'Home',
+    downloadLink: 'Download',
+    proLink: 'Pro',
+    guideLink: 'App guide',
+    download: {
+      title: 'Download Local Download Monitor',
+      eyebrow: 'Choose the version you want',
+      heading: 'Choose the app language',
+      description: 'Local Download Monitor for Windows is available in Arabic and English.',
+      actionArabic: 'Download Arabic version',
+      actionEnglish: 'Download English version',
+      footer: 'Direct local download · No sign-up required'
+    },
+    pro: {
+      title: 'Local Download Monitor Pro',
+      eyebrow: 'Pro edition',
+      heading: 'Coming soon',
+      description: 'We are preparing the Pro edition of Local Download Monitor. More details will be available at launch.',
+      footer: 'Local Download Monitor'
+    },
+    guide: {
+      title: 'Using Local Download Monitor',
+      eyebrow: 'Step-by-step guide',
+      heading: 'How to use the app',
+      description: 'Follow these steps to monitor file progress, speed, and estimated time remaining.',
+      animationHeading: 'Animated walkthrough',
+      animationNote: 'This is an illustrative demo, not a real monitored download.',
+      imageAlt: 'Local Download Monitor interface showing file selection, progress, speed, and time remaining',
+      imageCaption: 'Local Download Monitor interface',
+      stepsHeading: 'Steps',
+      stepOneTitle: 'Choose a file',
+      stepOneDescription: 'Select Choose files, then choose the file or files you want to monitor.',
+      stepTwoTitle: 'Watch progress',
+      stepTwoDescription: 'The progress bar shows the file status while it is being monitored.',
+      stepThreeTitle: 'Check speed and time',
+      stepThreeDescription: 'Use Speed to see the current speed and Time remaining for the estimate.',
+      stepFourTitle: 'Stop monitoring when needed',
+      stepFourDescription: 'Select Stop monitoring to stop tracking in the app.',
+      footer: 'App guide'
+    }
+  }
+};
+
+const copy = translations[language];
+const content = copy[page];
+
+document.documentElement.lang = language;
+document.documentElement.dir = language === 'en' ? 'ltr' : 'rtl';
+document.title = content.title;
+document.querySelector('#brand-name').textContent = copy.brand;
+document.querySelector('#brand').setAttribute('aria-label', copy.brand);
+document.querySelector('#brand').href = `index.html?lang=${language}`;
+document.querySelector('.page-nav').setAttribute('aria-label', copy.navLabel);
+document.querySelector('#nav-home').textContent = copy.home;
+document.querySelector('#nav-home').href = `index.html?lang=${language}`;
+document.querySelector('#nav-download').textContent = copy.downloadLink;
+document.querySelector('#nav-download').href = `download.html?lang=${language}`;
+document.querySelector('#nav-pro').textContent = copy.proLink;
+document.querySelector('#nav-pro').href = `pro.html?lang=${language}`;
+document.querySelector('#nav-guide').textContent = copy.guideLink;
+document.querySelector('#nav-guide').href = `guide.html?lang=${language}`;
+document.querySelector(`#nav-${page}`).setAttribute('aria-current', 'page');
+document.querySelector('#page-eyebrow').textContent = content.eyebrow;
+document.querySelector('#page-heading').textContent = content.heading;
+document.querySelector('#page-description').textContent = content.description;
+document.querySelector('#footer-note').textContent = content.footer;
+document.querySelector('#footer-brand').firstChild.textContent = `${copy.brand} `;
+
+if (page === 'download') {
+  document.querySelector('#download-ar').textContent = content.actionArabic;
+  document.querySelector('#download-en').textContent = content.actionEnglish;
+}
+
+if (page === 'guide') {
+  document.querySelector('#animation-demo-heading').textContent = content.animationHeading;
+  document.querySelector('#animation-demo-note').textContent = content.animationNote;
+  document.querySelector('#guide-image').src = language === 'ar' ? 'assets/app-tutorial-ar.png' : 'assets/app-tutorial.png';
+  document.querySelector('#guide-image').alt = content.imageAlt;
+  document.querySelector('#guide-caption').textContent = content.imageCaption;
+  document.querySelector('#guide-steps-heading').textContent = content.stepsHeading;
+  document.querySelector('#step-one-title').textContent = content.stepOneTitle;
+  document.querySelector('#step-one-description').textContent = content.stepOneDescription;
+  document.querySelector('#step-two-title').textContent = content.stepTwoTitle;
+  document.querySelector('#step-two-description').textContent = content.stepTwoDescription;
+  document.querySelector('#step-three-title').textContent = content.stepThreeTitle;
+  document.querySelector('#step-three-description').textContent = content.stepThreeDescription;
+  document.querySelector('#step-four-title').textContent = content.stepFourTitle;
+  document.querySelector('#step-four-description').textContent = content.stepFourDescription;
+}
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fd">
+  <title>تنزيل مراقب التنزيل المحلي</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="subpages.js" defer></script>
+</head>
+<body data-page="download">
+  <header class="topbar">
+    <div class="brand-area">
+      <a class="brand" href="index.html" id="brand">
+        <span class="brand-mark" aria-hidden="true"><img src="assets/local-download-monitor.png" alt=""></span>
+        <span id="brand-name">مراقب التنزيل المحلي</span>
+      </a>
+    </div>
+    <nav class="page-nav" aria-label="التنقل بين الصفحات">
+      <a id="nav-home" href="index.html">الرئيسية</a>
+      <a id="nav-download" href="download.html">Download</a>
+      <a id="nav-pro" href="pro.html">Pro</a>
+      <a id="nav-guide" href="guide.html">شرح التطبيق</a>
+    </nav>
+  </header>
+
+  <main class="subpage">
+    <section class="subpage-card">
+      <p class="eyebrow"><span aria-hidden="true">✦</span><span id="page-eyebrow">النسخة العادية متاحة الآن</span></p>
+      <h1 id="page-heading">اختر لغة التطبيق</h1>
+      <p id="page-description">تتوفر نسختان من مراقب التنزيل المحلي للويندوز: العربية والإنجليزية.</p>
+      <div class="subpage-actions">
+        <a class="action-button download-button" id="download-ar" href="Local-Download-Monitor.zip" download>تنزيل النسخة العربية</a>
+        <a class="action-button pro-button" id="download-en" href="app.zip" download>تنزيل النسخة الإنجليزية</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span id="footer-note">تحميل محلي مباشر · لا يحتاج تسجيل</span>
+    <span id="footer-brand">مراقب التنزيل المحلي <b>©</b> ٢٠٢٦</span>
+  </footer>
+</body>
+</html>
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fd">
+  <title>شرح استخدام مراقب التنزيل المحلي</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="subpages.js" defer></script>
+</head>
+<body data-page="guide">
+  <header class="topbar">
+    <div class="brand-area">
+      <a class="brand" href="index.html" id="brand">
+        <span class="brand-mark" aria-hidden="true"><img src="assets/local-download-monitor.png" alt=""></span>
+        <span id="brand-name">مراقب التنزيل المحلي</span>
+      </a>
+    </div>
+    <nav class="page-nav" aria-label="التنقل بين الصفحات">
+      <a id="nav-home" href="index.html">الرئيسية</a>
+      <a id="nav-download" href="download.html">Download</a>
+      <a id="nav-pro" href="pro.html">Pro</a>
+      <a id="nav-guide" href="guide.html">شرح التطبيق</a>
+    </nav>
+  </header>
+
+  <main class="guide-page">
+    <div class="guide-intro">
+      <p class="eyebrow"><span aria-hidden="true">✦</span><span id="page-eyebrow">شرح خطوة بخطوة</span></p>
+      <h1 id="page-heading">طريقة استخدام التطبيق</h1>
+      <p id="page-description">اتبع الخطوات التالية لمراقبة تقدم الملف ومعرفة السرعة والوقت المتبقي.</p>
+    </div>
+
+    <section class="animation-demo" aria-labelledby="animation-demo-heading">
+      <div class="animation-demo-heading">
+        <h2 id="animation-demo-heading">شرح متحرك</h2>
+        <p id="animation-demo-note">محاكاة توضيحية للخطوات، وليست متابعة تنزيل حقيقية.</p>
+      </div>
+      <div class="demo-captions" aria-hidden="true">
+        <p class="demo-caption demo-caption-one"><span class="caption-ar">١. اختر الملفات من «تحديد الملفات»</span><span class="caption-en">1. Choose files to monitor</span></p>
+        <p class="demo-caption demo-caption-two"><span class="caption-ar">٢. شاهد شريط التقدم وهو يتحرك</span><span class="caption-en">2. Watch the progress bar move</span></p>
+        <p class="demo-caption demo-caption-three"><span class="caption-ar">٣. راقب السرعة والوقت المتبقي</span><span class="caption-en">3. Check speed and time remaining</span></p>
+        <p class="demo-caption demo-caption-four"><span class="caption-ar">٤. أوقف المتابعة عند الحاجة</span><span class="caption-en">4. Stop monitoring when needed</span></p>
+      </div>
+      <div class="demo-window" aria-hidden="true">
+        <div class="demo-window-bar"><span><span class="demo-ui-en">Local Download Monitor</span><span class="demo-ui-ar">مراقب التنزيل المحلي</span></span><span>•••</span></div>
+        <div class="demo-window-content">
+          <div class="demo-file-row">
+            <strong><span class="demo-ui-en">Choose a file</span><span class="demo-ui-ar">حط الملف</span></strong>
+            <span><span class="demo-ui-en">Select a file to start monitoring</span><span class="demo-ui-ar">اختر ملفاً لبدء المراقبة</span></span>
+          </div>
+          <div class="demo-progress"><span class="demo-progress-fill"></span></div>
+          <div class="demo-stats">
+            <span><span class="demo-ui-en">Speed</span><span class="demo-ui-ar">السرعة</span><b>3.2 MB/s</b></span>
+            <span><span class="demo-ui-en">Time remaining</span><span class="demo-ui-ar">الوقت المتبقي</span><b>00:12</b></span>
+          </div>
+          <div class="demo-controls">
+            <span class="demo-choose"><span class="demo-ui-en">Choose files</span><span class="demo-ui-ar">تحديد الملفات</span></span>
+            <span class="demo-stop"><span class="demo-ui-en">Stop monitoring</span><span class="demo-ui-ar">إيقاف المراقبة</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="guide-content">
+      <figure class="guide-screenshot">
+        <img id="guide-image" src="assets/app-tutorial-ar.png" alt="واجهة مراقب التنزيل المحلي: اختيار الملفات وشريط التقدم والسرعة والوقت المتبقي">
+        <figcaption id="guide-caption">واجهة مراقب التنزيل المحلي</figcaption>
+      </figure>
+
+      <section class="guide-steps" aria-labelledby="guide-steps-heading">
+        <h2 id="guide-steps-heading">الخطوات</h2>
+        <ol>
+          <li>
+            <strong id="step-one-title">اختر الملف</strong>
+            <p id="step-one-description">اضغط «تحديد الملفات» واختر الملف أو الملفات التي تريد متابعتها.</p>
+          </li>
+          <li>
+            <strong id="step-two-title">تابع التقدم</strong>
+            <p id="step-two-description">يعرض شريط التقدم حالة الملف أثناء المتابعة.</p>
+          </li>
+          <li>
+            <strong id="step-three-title">راجع السرعة والوقت</strong>
+            <p id="step-three-description">راقب «السرعة» لمعرفة السرعة و«الوقت المتبقي» لتقدير الزمن المتبقي.</p>
+          </li>
+          <li>
+            <strong id="step-four-title">أوقف المتابعة عند الحاجة</strong>
+            <p id="step-four-description">اضغط «إيقاف المراقبة» لإيقاف المتابعة داخل التطبيق.</p>
+          </li>
+        </ol>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span id="footer-note">دليل استخدام التطبيق</span>
+    <span id="footer-brand">مراقب التنزيل المحلي <b>©</b> ٢٠٢٦</span>
+  </footer>
+</body>
+</html>
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fd">
+  <title>مراقب التنزيل المحلي Pro</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="subpages.js" defer></script>
+</head>
+<body data-page="pro">
+  <header class="topbar">
+    <div class="brand-area">
+      <a class="brand" href="index.html" id="brand">
+        <span class="brand-mark" aria-hidden="true"><img src="assets/local-download-monitor.png" alt=""></span>
+        <span id="brand-name">مراقب التنزيل المحلي</span>
+      </a>
+    </div>
+    <nav class="page-nav" aria-label="التنقل بين الصفحات">
+      <a id="nav-home" href="index.html">الرئيسية</a>
+      <a id="nav-download" href="download.html">Download</a>
+      <a id="nav-pro" href="pro.html">Pro</a>
+      <a id="nav-guide" href="guide.html">شرح التطبيق</a>
+    </nav>
+  </header>
+
+  <main class="subpage">
+    <section class="subpage-card">
+      <p class="eyebrow"><span aria-hidden="true">✦</span><span id="page-eyebrow">إصدار Pro</span></p>
+      <h1 id="page-heading">قريباً</h1>
+      <p id="page-description">نعمل على تجهيز نسخة Pro من مراقب التنزيل المحلي. ستتوفر تفاصيلها عند الإطلاق.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span id="footer-note">مراقب التنزيل المحلي</span>
+    <span id="footer-brand">مراقب التنزيل المحلي <b>©</b> ٢٠٢٦</span>
+  </footer>
+</body>
+</html>
