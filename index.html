@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="نزّل مساعد نورا الذكي واستخدمه محليًا على جهازك.">
+  <title>تحميل نورا</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      color: #1b2540;
+      background: #f7f8fc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 0, #e9edff 0, transparent 40%),
+        #f7f8fc;
+    }
+
+    main {
+      width: min(100%, 520px);
+      padding: 40px;
+      border: 1px solid #e7eaf3;
+      border-radius: 24px;
+      background: #fff;
+      box-shadow: 0 20px 60px #25315b12;
+      text-align: center;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      color: #5865d8;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 14px;
+      background: #5865d8;
+      color: #fff;
+      font-size: 22px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 6vw, 34px);
+    }
+
+    .intro,
+    .note {
+      color: #626b81;
+      line-height: 1.8;
+    }
+
+    .actions {
+      display: grid;
+      gap: 12px;
+      margin: 28px 0 20px;
+    }
+
+    .button {
+      display: block;
+      padding: 15px 20px;
+      border: 2px solid #5865d8;
+      border-radius: 14px;
+      background: #5865d8;
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 150ms ease, transform 150ms ease;
+    }
+
+    .button:hover {
+      background: #4653c4;
+      transform: translateY(-1px);
+    }
+
+    .button.secondary {
+      background: #fff;
+      color: #4653c4;
+    }
+
+    .button.secondary:hover {
+      background: #f3f4ff;
+    }
+
+    .button:focus-visible {
+      outline: 3px solid #ffbd59;
+      outline-offset: 3px;
+    }
+
+    .note {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    @media (max-width: 480px) {
+      main {
+        padding: 30px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand"><span class="brand-mark" aria-hidden="true">ن</span><span>نورا</span></div>
+    <h1>مساعدك الذكي على جهازك</h1>
+    <p class="intro">نزّل حزمة نورا واتبع تعليمات التثبيت لتشغيلها على Windows.</p>
+    <div class="actions">
+      <a class="button" href="Nora-Local-App.zip" download>تنزيل التطبيق</a>
+      <a class="button secondary" href="README.txt">طريقة التثبيت</a>
+    </div>
+    <p class="note">يعمل التطبيق محليًا على جهازك ويتطلب تثبيت Ollama وتنزيل النموذج. هذه الصفحة توفّر التنزيل فقط، ولا تشغّل المحادثة عبر الإنترنت.</p>
+  </main>
+</body>
+</html>
